@@ -219,6 +219,26 @@ namespace TransferWindowPlanner
             windowSettingsBlockoutExtra.mbTWP = this;
 
             InitDebugWindow();
+            ApplyWindowGuiScale();
+        }
+
+        internal void ApplyWindowGuiScale()
+        {
+            Single guiScale = Settings.NormalizeGuiScale(settings.GuiScale);
+            settings.GuiScale = guiScale;
+
+            if (windowMain != null)
+                windowMain.GuiScale = guiScale;
+            if (windowSettings != null)
+                windowSettings.GuiScale = guiScale;
+            if (windowSettingsBlockout != null)
+                windowSettingsBlockout.GuiScale = guiScale;
+            if (windowSettingsBlockoutExtra != null)
+                windowSettingsBlockoutExtra.GuiScale = guiScale;
+#if DEBUG
+            if (windowDebug != null)
+                windowDebug.GuiScale = guiScale;
+#endif
         }
 
 #region Toolbar Stuff
@@ -400,7 +420,12 @@ namespace TransferWindowPlanner
 
         private Boolean MouseOverWindow(Rect WindowRect, Boolean WindowVisible)
         {
-            return WindowVisible && WindowRect.Contains(Event.current.mousePosition);
+            Single guiScale = Settings.NormalizeGuiScale(settings.GuiScale);
+            Vector2 mousePosition = Event.current.mousePosition;
+            if (guiScale != 1.0f)
+                mousePosition = new Vector2(mousePosition.x / guiScale, mousePosition.y / guiScale);
+
+            return WindowVisible && WindowRect.Contains(mousePosition);
         }
 
      }

@@ -27,6 +27,7 @@ namespace TransferWindowPlanner
 
 
         [Persistent] internal DisplaySkin SelectedSkin = DisplaySkin.Default;
+        [Persistent] internal Single GuiScale = 1.0f;
 
         internal Boolean BlizzyToolbarIsAvailable = false;
 
@@ -60,6 +61,15 @@ namespace TransferWindowPlanner
             [Description("KSP Style")]          Default,
             [Description("Unity Style")]        Unity,
             [Description("Unity/KSP Buttons")]  UnityWKSPButtons
+        }
+
+        internal static Single NormalizeGuiScale(Single value)
+        {
+            if (Single.IsNaN(value) || Single.IsInfinity(value))
+                value = 1.0f;
+
+            value = Mathf.Clamp(value, 1.0f, 3.0f);
+            return (Single)(Math.Floor(value * 10.0f + 0.5f) / 10.0f);
         }
 
 

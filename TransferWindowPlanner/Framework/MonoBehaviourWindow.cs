@@ -92,6 +92,7 @@ namespace KSPPluginFramework
         /// Window position on screen, is fed in to the Window routine and the resulting position after GUILayout is what you read
         /// </summary>
         internal Rect WindowRect;
+        internal Single GuiScale = 1.0f;
 
         private Boolean _WindowMoveEventsEnabled=false;
         public Boolean WindowMoveEventsEnabled
@@ -229,12 +230,17 @@ namespace KSPPluginFramework
         /// </summary>
         private void DrawGUI()
         {
+            Matrix4x4 matrixDefault = GUI.matrix;
+            Single guiScale = Mathf.Clamp(GuiScale, 1.0f, 3.0f);
+
             //this sets the skin on each draw loop
             GUI.skin = SkinsLibrary.CurrentSkin;
 
             //keep the window locked to the screen if its supposed to be
             if (ClampToScreen)
-                WindowRect = WindowRect.ClampToScreen(ClampToScreenOffset);
+                WindowRect = WindowRect.ClampToScreen(ClampToScreenOffset, guiScale);
+
+            GUI.matrix = Matrix4x4.Scale(new Vector3(guiScale, guiScale, 1.0f)) * matrixDefault;
 
             //Are we using a custom style of the skin style for the window
             if (WindowStyle == null)
@@ -271,6 +277,8 @@ namespace KSPPluginFramework
             //Draw the tooltip of its there to be drawn
             if (TooltipsEnabled)
                 DrawToolTip();
+
+            GUI.matrix = matrixDefault;
         }
 
         public event WindowMoveHandler onWindowMoveStarted;

@@ -27,6 +27,11 @@ LICENSE
 This work is licensed under an MIT license as outlined at the OSI site. Visit the documentation site for more details and Attribution
 
 VERSION HISTORY
+
+Version 1.9.1.2     -   KSP Version: 1.12.5
+- [VerrPower] Add GUI scale input in settings, clamped to 1.0-3.0 and rounded to one decimal place
+- [VerrPower] Rework the settings window to use fixed IMGUI rendering, preventing collapse/flicker while opening or dragging
+
 Version 1.9.1.1     -   KSP Version: 1.12.5
 - [Nazfib] Update KAC wrapper
 

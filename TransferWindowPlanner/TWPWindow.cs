@@ -297,6 +297,7 @@ namespace TransferWindowPlanner
                 //if its changed then affect the window size
                 if (ShowMinimized)
                 {
+                    mbTWP.windowSettings.Visible = false;
                     WindowRect.x = WindowRect.x + WindowRect.width - 320;
 
                     WindowRect.width = 350;
@@ -314,6 +315,7 @@ namespace TransferWindowPlanner
             //Close button
             if (GUI.Button(new Rect(WindowRect.width - 32, 2, 30, 20), "X", "ButtonSettings"))
             {
+                mbTWP.windowSettings.Visible = false;
                 //Visible = false;
                 if(TransferWindowPlanner.settings.ButtonStyleToDisplay== Settings.ButtonStyleEnum.Launcher)
                 {
@@ -323,20 +325,8 @@ namespace TransferWindowPlanner
                     Visible = false;
             }
 
-            //Set the settings window pos
-            if (mbTWP.windowSettings.Visible)
-            {
-                mbTWP.windowSettings.WindowRect.y = WindowRect.y;
-                if (ShowMinimized)
-                {
-                    mbTWP.windowSettings.WindowRect.x = WindowRect.x + WindowRect.width;
-                }
-                else
-                {
-                    mbTWP.windowSettings.WindowRect.x = WindowRect.x + WindowRect.width - mbTWP.windowSettings.WindowRect.width;
-                }
-            }
-            mbTWP.windowSettingsBlockout.Visible = mbTWP.windowSettingsBlockoutExtra.Visible = mbTWP.windowSettings.Visible && !ShowMinimized;
+            mbTWP.windowSettingsBlockout.Visible = false;
+            mbTWP.windowSettingsBlockoutExtra.Visible = false;
 
             //Now draw the window
             if (ShowMinimized) 
@@ -377,7 +367,12 @@ namespace TransferWindowPlanner
             //close the settings window if we click elsewhere
             if (!ShowMinimized && Event.current.type == EventType.MouseDown)
             {
-                if (!mbTWP.windowSettings.WindowRect.Contains(Event.current.mousePosition))
+                Rect settingsRectInMainWindow = new Rect(
+                    mbTWP.windowSettings.WindowRect.x - WindowRect.x,
+                    mbTWP.windowSettings.WindowRect.y - WindowRect.y,
+                    mbTWP.windowSettings.WindowRect.width,
+                    mbTWP.windowSettings.WindowRect.height);
+                if (!settingsRectInMainWindow.Contains(Event.current.mousePosition))
                     mbTWP.windowSettings.Visible = false;
             }
 
@@ -857,13 +852,6 @@ namespace TransferWindowPlanner
         
         internal override void OnGUIEvery()
         {
-            //close the settings window if we click elsewhere
-            if (!ShowMinimized && Event.current.type == EventType.MouseDown)
-            {
-                if (!mbTWP.windowSettings.WindowRect.Contains(Event.current.mousePosition))
-                    mbTWP.windowSettings.Visible = false;
-            }
-
             base.OnGUIEvery();
         }
         
